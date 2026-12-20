@@ -74,7 +74,7 @@ footer{padding:40px 0 64px;border-top:1px solid var(--line);color:var(--muted);f
 <section id="map">
 <h2>配列図</h2>
 <p>一つのキーに四つの面があります。何も押さずに打つ「単打」、右の拇指を押しながら打つ面、左の拇指を押しながら打つ面、両方の拇指を押しながら打つ面です。</p>
-<p>ゝ は直前の一拍を繰り返し、ゞ は濁らせて繰り返します。〱 は直前の二拍を、〲 は一拍目を濁らせて繰り返します。</p>
+<p>ゝ は直前の一拍を繰り返し、ゞ は濁らせて繰り返します。〱 は直前の二拍か三拍を、〲 は一拍目を濁らせて繰り返します。</p>
 <div class="faces" id="faces"></div>
 <h3>拇指キー</h3>
 <div class="thumbs" id="thumbs"></div>
@@ -110,6 +110,7 @@ footer{padding:40px 0 64px;border-top:1px solid var(--line);color:var(--muted);f
 <ul>
 <li>人差し指の内側の上段を単打すると、直前の拍を繰り返します。左は濁らせて（た→ただ）、右はそのまま（た→たた）繰り返します。</li>
 <li>反対の手の拇指と一緒に押すと、直前の二拍を繰り返します（とき→ときどき、とき→ときとき）。</li>
+<li>同じ手の拇指と一緒に押すと、直前の三拍を繰り返します（ところ→ところどころ、ひとつ→ひとつひとつ）。</li>
 <li>濁らせられない拍はそのまま繰り返します。っ・ん・ー と句読点の直後、確定や変換の直後には出ません。</li>
 </ul>
 </section>
@@ -184,20 +185,20 @@ const F=[
   "こ す と う の|ー い た し か",
   "あ そ ど る 。|、 ん な が で"]},
  {name:"右拇指を押しながら",note:"左手のキーは主に使う面、右手のキーは補助の面です。",rows:[
-  "ほ ろ を や 〲|ゑ ぐ へ け じ",
+  "ほ ろ を や 〲|〱3 ぐ へ け じ",
   "ふ じょ しょ り ず|づ ぎ ば わ え",
   "しゅ ご じゅ ち ・|全角空白 ぷ げ め ぜ"]},
  {name:"左拇指を押しながら",note:"右手のキーは主に使う面、左手のキーは補助の面です。",rows:[
-  "きょ ぼ べ ぶ ゐ|〱 ね しゃ ら れ",
+  "きょ ぼ べ ぶ 〲3|〱 ね しゃ ら れ",
   "ちょ ゆ きゅ ぬ び|き み つ さ だ",
   "ちゅ りょ ぞ ひ ？|！ む ざ ま せ"]},
  {name:"両方の拇指を押しながら",note:"",rows:[
-  "びょ みょ ぎょ ひゅ 々|〃 ぺ ぎゃ きゃ ひゃ",
+  "びょ みょ ぎょ ひゅ ゐ|ゑ ぺ ぎゃ きゃ ひゃ",
   "ひょ りゅ にゅ ぢ にょ|じゃ ぴ ちゃ りゃ ぱ",
   "ぴょ ぎゅ ぽ びゅ ……|―― にゃ ぴゃ びゃ みゃ"]}
 ];
 const FL=["小指","薬指","中指","人差し指外側","人差し指内側"],FR=["人差し指内側","人差し指外側","中指","薬指","小指"],RW=["上段","中段","下段"];
-const OD={"ゝ":"繰返し","ゞ":"濁り繰返し","〱":"二拍繰返し","〲":"二拍濁り"};const index={};const cells=[];
+const OD={"ゝ":"繰返し","ゞ":"濁り繰返し","〱":"二拍繰返し","〲":"二拍濁り","〱3":"三拍繰返し","〲3":"三拍濁り"};const index={};const cells=[];
 const box=document.getElementById("faces");
 F.forEach((f,fi)=>{
  const d=document.createElement("div");d.className="face";
@@ -210,7 +211,7 @@ F.forEach((f,fi)=>{
   const [l,rr]=r.split("|");
   const put=(ch,hand,fing)=>{const k=document.createElement("div");
    if(ch=="-"){k.className="k e";k.textContent="";}
-   else if(OD[ch]){k.className="k o";k.innerHTML=`<span>${ch}</span><small>${OD[ch]}</small>`;
+   else if(OD[ch]){k.className="k o";k.innerHTML=`<span>${ch[0]}</span><small>${OD[ch]}</small>`;
     const where=`${hand}${fing}・${RW[ri]}、${f.name.replace("を押しながら","")}`;(index[ch]=index[ch]||[]).push(where);cells.push([ch,k]);}
    else{k.className="k"+(ch.length>2?" s":"");k.textContent=ch;
     const where=`${hand}${fing}・${RW[ri]}、${f.name.replace("を押しながら","")}`;
