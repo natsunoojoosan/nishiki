@@ -48,6 +48,7 @@ th{background:var(--keylo);font-weight:600}
 pre{background:var(--paper);border:1px solid var(--line);padding:12px;border-radius:4px;overflow:auto;font-size:.85rem;line-height:1.5;max-height:340px}
 button{font:inherit;font-size:.9rem;padding:4px 14px;border:1px solid var(--line);background:var(--key);border-radius:4px;cursor:pointer}
 footer{padding:40px 0 64px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.one{width:100%;height:auto;display:block;margin:8px 0 6px}
 .stag{width:100%;max-width:760px;height:auto;display:block;margin:8px 0 6px}
 @media (max-width:640px){.k{min-height:38px;font-size:1rem}.thumbs{margin-left:auto}}
 </style>
@@ -74,9 +75,10 @@ footer{padding:40px 0 64px;border-top:1px solid var(--line);color:var(--muted);f
 
 <section id="map">
 <h2>配列図</h2>
-<p><img src="touruka.png?v=20261230" alt="等流果配列の一枚図" width="1200" height="675" style="width:100%;height:auto;border:1px solid var(--line);border-radius:4px"></p>
+<svg class="one" id="one" viewBox="0 0 1200 520" role="img" aria-label="等流果配列の一枚図。同じ内容を下の四つの面の表に載せています"></svg>
+<p style="font-size:.85rem;color:var(--muted)">左上の大きい字が単打、右上が右拇指、左下が左拇指、右下が両方の拇指を押したときの字です。</p>
 <p>一つのキーに四つの面があります。何も押さずに打つ「単打」、右の拇指を押しながら打つ面、左の拇指を押しながら打つ面、両方の拇指を押しながら打つ面です。</p>
-<p>ゝ と ゞ は先に押し、次に打つ一拍を二つ重ねます。ゝ はそのまま、ゞ は二つ目の清濁を入れ替えます。〱 と 〲 は後から押し、直前の二拍か三拍を繰り返します。〲 は繰り返しの一拍目を濁らせます。</p>
+<p>〱 と 〲 は、打ったあとに押す踊り字です。添えた数字の拍数だけ、直前を繰り返します。〱 はそのまま、〲 は繰り返しの一拍目を濁らせます。左の人差し指にある顔文字は、空いた席に置いた遊びです。</p>
 <div class="faces" id="faces"></div>
 <h3>拇指キー</h3>
 <div class="thumbs" id="thumbs"></div>
@@ -100,8 +102,7 @@ footer{padding:40px 0 64px;border-top:1px solid var(--line);color:var(--muted);f
 </ul>
 <h3>小さい仮名</h3>
 <ul>
-<li>拗音は一回で打てるので、ふだん小さい仮名は使いません。単独で要るときは、人差し指の内側の上段を押さえて、もとの字のキーを打ちます。</li>
-<li>もとの字が左手にあれば右の人差し指で、右手にあれば左の人差し指で押さえます（例：右の人差し指＋「あ」＝ぁ、左の人差し指＋「つ」＝っ）。</li>
+<li>拗音は一回で打てるので、小さい仮名を単独で打つキーは「っ」のほかにありません。単独で要るときは、日本語入力の変換で出します。</li>
 </ul>
 <h3>外来音</h3>
 <ul>
@@ -111,12 +112,12 @@ footer{padding:40px 0 64px;border-top:1px solid var(--line);color:var(--muted);f
 </ul>
 <h3>踊り字</h3>
 <ul>
-<li>一拍の繰り返しは、先に押します。人差し指の内側の上段を単打してから仮名を打つと、その拍が二つ続けて出ます。右はそのまま（た→たた）です。</li>
-<li>左は、二つ目の清濁を入れ替えます（た→ただ、だ→だた、てぃ→てぃでぃ）。清濁の相手がない拍は、そのまま繰り返します。</li>
-<li>先に押したあとに っ・ん・ー や句読点を打つと、繰り返しは取り消され、その字だけが出ます。一字消すキーでも取り消せます。</li>
-<li>二拍と三拍の繰り返しは、後から押します。反対の手の拇指と一緒に押すと、直前の二拍を繰り返します（とき→ときどき、とき→ときとき）。</li>
-<li>同じ手の拇指と一緒に押すと、直前の三拍を繰り返します（ところ→ところどころ、ひとつ→ひとつひとつ）。</li>
-<li>二拍と三拍では、濁らせられない拍はそのまま繰り返します。句読点や確定・変換をまたぐときは、何も出ません。</li>
+<li>踊り字のキーは、人差し指の内側の上段です。仮名を打ったあとに押すと、直前の何拍かを繰り返します。右はそのまま、左は繰り返しの一拍目を濁らせます。</li>
+<li>単打は二拍です（なか→なかなか、とき→ときどき）。</li>
+<li>反対の手の拇指と一緒に押すと三拍です（ひとつ→ひとつひとつ、ところ→ところどころ）。</li>
+<li>右のキーを右の拇指と一緒に押すと四拍です（いちまい→いちまいいちまい）。</li>
+<li>続けて押すと、続けて繰り返します（どん→どんどん→どんどんどん）。</li>
+<li>濁らせられない拍はそのまま繰り返します。拍が足りないときや、句読点・確定・変換をまたぐときは、何も出ません。</li>
 </ul>
 </section>
 
@@ -174,7 +175,7 @@ footer{padding:40px 0 64px;border-top:1px solid var(--line);color:var(--muted);f
 </ul>
 <p>この条件で、四つの面すべて（仮名面の120枠）が出せます。面は、文字キーを押した時点で押さえている拇指で決まります（なし、右、左、両方）。</p>
 <h3>配列図（ふつうのキーボードの形）</h3>
-<svg class="stag" id="stag" viewBox="0 0 740 250" role="img" aria-label="ふつうのキーボードの段ずれに合わせた等流果配列の図"></svg>
+<svg class="stag" id="stag" viewBox="0 0 740 274" role="img" aria-label="ふつうのキーボードの段ずれに合わせた等流果配列の図"></svg>
 <p style="font-size:.85rem;color:var(--muted)">各キーの左上が単打、右上が右拇指、左下が左拇指、右下が両方の拇指を押したときの字です。</p>
 <h3>拇指2本のときの単打</h3>
 <table>
@@ -188,7 +189,7 @@ footer{padding:40px 0 64px;border-top:1px solid var(--line);color:var(--muted);f
 <h3>出力</h3>
 <ul>
 <li>専用機と同じ綴り（ローマ字と記号）を、日本語入力へ送ります。</li>
-<li>外来音・小さい仮名・ゐ・ゑなどは、日本語入力側にその綴りの表があることが前提です。</li>
+<li>外来音・ゐ・ゑ・顔文字などは、日本語入力側にその綴りの表があることが前提です。</li>
 </ul>
 <h3>使えない場合</h3>
 <ul>
@@ -227,24 +228,24 @@ footer{padding:40px 0 64px;border-top:1px solid var(--line);color:var(--muted);f
 <script>
 const F=[
  {name:"単打",note:"",rows:[
-  "お も よ っ ゞ|ゝ く て は に",
+  "お も よ っ 〲|〱 く て は に",
   "こ す と う の|ー い た し か",
   "あ そ ど る 。|、 ん な が で"]},
  {name:"右拇指を押しながら",note:"左手のキーは主に使う面、右手のキーは補助の面です。",rows:[
-  "ほ じょ を や 〲|〱3 ぎ ね け じ",
+  "ほ じょ を や 〲3|〱4 ぎ ね け じ",
   "ふ ひ しょ り ず|び ぐ ば わ だ",
-  "しゅ ご じゅ ろ ・|全角空白 ぴ げ ざ ぜ"]},
+  "しゅ ご じゅ ぶ ・|全角空白 ぴ げ ざ ぜ"]},
  {name:"左拇指を押しながら",note:"右手のキーは主に使う面、左手のキーは補助の面です。",rows:[
-  "きょ ぼ べ む 〲3|〱 しゃ へ ら せ",
-  "ちょ ゆ きゅ ぬ づ|き み つ さ れ",
-  "ちゅ りょ ぞ ぶ ？|！ ち ま め え"]},
+  "きょ ぼ べ む ヽ(´ー｀)ノ|〱3 しゃ へ ら せ",
+  "ちょ ゆ きゅ ろ づ|き み つ さ れ",
+  "ちゅ りょ ぞ ぬ ？|！ ち ま め え"]},
  {name:"両方の拇指を押しながら",note:"",rows:[
   "びょ みょ ぎょ ひゅ ゐ|ゑ ぺ ぎゃ きゃ ぽ",
   "ひょ りゅ にゅ みゃ びゃ|ぢ ぷ ちゃ じゃ ぱ",
   "ぴょ ぎゅ にょ びゅ ……|―― にゃ ぴゃ りゃ ひゃ"]}
 ];
 const FL=["小指","薬指","中指","人差し指外側","人差し指内側"],FR=["人差し指内側","人差し指外側","中指","薬指","小指"],RW=["上段","中段","下段"];
-const OD={"ゝ":"繰返し","ゞ":"濁り繰返し","〱":"二拍繰返し","〲":"二拍濁り","〱3":"三拍繰返し","〲3":"三拍濁り"};const index={};const cells=[];
+const OD={"〱":"二拍繰返し","〲":"二拍濁り","〱3":"三拍繰返し","〱4":"四拍繰返し","〲3":"三拍濁り"};const index={};const cells=[];
 const box=document.getElementById("faces");
 F.forEach((f,fi)=>{
  const d=document.createElement("div");d.className="face";
@@ -259,7 +260,7 @@ F.forEach((f,fi)=>{
    if(ch=="-"){k.className="k e";k.textContent="";}
    else if(OD[ch]){k.className="k o";k.innerHTML=`<span>${ch[0]}</span><small>${OD[ch]}</small>`;
     const where=`${hand}${fing}・${RW[ri]}、${f.name.replace("を押しながら","")}`;(index[ch]=index[ch]||[]).push(where);cells.push([ch,k]);}
-   else{k.className="k"+(ch.length>2?" s":"");k.textContent=ch;
+   else{k.className="k"+(ch.length>2?" s":"");k.textContent=ch;if(ch.length>4){k.style.fontSize=".62rem";k.style.whiteSpace="nowrap";}
     const where=`${hand}${fing}・${RW[ri]}、${f.name.replace("を押しながら","")}`;
     (index[ch]=index[ch]||[]).push(where);cells.push([ch,k]);}
    b.appendChild(k);};
@@ -283,7 +284,7 @@ document.getElementById("copy").onclick=()=>navigator.clipboard.writeText(txt);
 (function(){
  const NS="http://www.w3.org/2000/svg",svg=document.getElementById("stag");
  const U=66,G=4,OFF=[0,.25*U,.75*U],X0=14,Y0=14;
- const fix=t=>t=="全角空白"?"空白":t=="〱3"?"〱₃":t=="〲3"?"〲₃":t=="〱"?"〱₂":t=="〲"?"〲₂":t;
+ const fix=t=>t=="全角空白"?"空白":t=="〱3"?"〱₃":t=="〱4"?"〱₄":t=="ヽ(´ー｀)ノ"?"(´ー｀)":t=="〲3"?"〲₃":t=="〱"?"〱₂":t=="〲"?"〲₂":t;
  const el=(n,a,txt)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e};
  const face=F.map(f=>f.rows.map(r=>r.replace("|"," ").split(" ")));
  // F: 0=単打 1=右拇指 2=左拇指 3=両方
@@ -300,6 +301,38 @@ document.getElementById("copy").onclick=()=>navigator.clipboard.writeText(txt);
   el("text",{x:x+tw/2,y:ty+38,"font-size":11,fill:"#444","text-anchor":"middle","font-family":"Zen Kaku Gothic New,Hiragino Sans,Yu Gothic,sans-serif"},b);
  });
  el("text",{x:X0+OFF[2]+4.5*U+12,y:ty+30,"font-size":11,fill:"#7a4fa0","text-anchor":"middle","font-family":"Zen Kaku Gothic New,Hiragino Sans,Yu Gothic,sans-serif"},"");
+})();
+
+(function(){
+ const NS="http://www.w3.org/2000/svg",svg=document.getElementById("one");
+ const FF="Zen Kaku Gothic New,Hiragino Sans,Yu Gothic,Noto Sans JP,sans-serif",RC="#b5582a",LC="#08706f",BC="#7a4fa0";
+ const el=(n,a,txt)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e};
+ const text=(x,y,sz,col,t,o)=>el("text",Object.assign({x,y,"font-size":sz,fill:col,"font-family":FF,"font-weight":500},o||{}),t);
+ const line=(d,col,w)=>el("path",{d,fill:"none",stroke:col,"stroke-width":w,"stroke-linecap":"round","stroke-linejoin":"round"});
+ // くの字点は字体によって出ないことがあるので、線で描く
+ const kuno=(x,y,h,w,col,ch,sz)=>{const b=h*.42;
+  line(`M${x+b} ${y}L${x} ${y+h/2}L${x+b} ${y+h}`,col,w);
+  if(ch[0]=="〲")line(`M${x+b+w*.8} ${y+h*.2}l${h*.09} ${h*.13}M${x+b+w*.8+h*.13} ${y+h*.12}l${h*.09} ${h*.13}`,col,w*.85);
+  text(x+b+sz*.35,y+h+sz*.1,sz,col,ch[1]||"2",{"font-weight":w>2?700:500});};
+ const put=(x,y,f,t)=>{
+  const col=["#222",RC,LC,BC][f],px=x+[8,52,9,52][f],py=y+[38,27,84,84][f];
+  if(/[〱〲]/.test(t))return f?kuno(px+2,py-17,20,1.6,col,t,12):kuno(px+5,y+13,34,3.4,col,t,16);
+  if(t=="全角空白")return line(`M${px+1} ${py-8}v6h16v-6`,col,2);
+  if(t[0]=="ヽ")return text(x+48,y+63,13,col,t,{"text-anchor":"middle"});
+  if(t=="――")return line(`M${px} ${py-7}h36`,col,1.4);
+  text(px,py,f?18:34,col,t,f?{}:{"font-weight":700});};
+ const face=F.map(f=>f.rows.map(r=>r.replace("|"," ").split(" "))),W=102,ST=[26,9,0,9,9,9,9,0,9,26];
+ for(let r=0;r<3;r++)for(let c=0;c<10;c++){
+  const x=c<5?40+c*W:656+(c-5)*W,y=10+r*W+ST[c];
+  el("rect",{x,y,width:96,height:96,rx:6,fill:"#fff",stroke:"#CFCFCA","stroke-width":1.5});
+  for(let f=0;f<4;f++)put(x,y,f,face[f][r][c]);
+ }
+ [[328,366,"Enter","左拇指",LC],[448,374,"BS","",""],[644,374,"Esc","",""],[764,366,"変換","右拇指",RC]].forEach(([x,y,a,b,col])=>{
+  el("rect",{x,y,width:108,height:66,rx:6,fill:"#fff",stroke:col||"#CFCFCA","stroke-width":col?2.5:1.5});
+  text(x+54,y+(b?29:40),20,"#222",a,{"text-anchor":"middle"});
+  if(b)text(x+54,y+53,17,col,b,{"text-anchor":"middle"});
+ });
+ text(600,478,20,BC,"両方の拇指",{"text-anchor":"middle"});
 })();
 </script>
 </body>
