@@ -48,6 +48,7 @@ th{background:var(--keylo);font-weight:600}
 pre{background:var(--paper);border:1px solid var(--line);padding:12px;border-radius:4px;overflow:auto;font-size:.85rem;line-height:1.5;max-height:340px}
 button{font:inherit;font-size:.9rem;padding:4px 14px;border:1px solid var(--line);background:var(--key);border-radius:4px;cursor:pointer}
 footer{padding:40px 0 64px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.stag{width:100%;max-width:760px;height:auto;display:block;margin:8px 0 6px}
 @media (max-width:640px){.k{min-height:38px;font-size:1rem}.thumbs{margin-left:auto}}
 </style>
 </head>
@@ -58,7 +59,7 @@ footer{padding:40px 0 64px;border-top:1px solid var(--line);color:var(--muted);f
 <h1>等流果配列</h1>
 <p class="sub">日本語のかたちを、そのまま手の形に。</p>
 <nav>
-<a href="#about">紹介</a><a href="#map">配列図</a><a href="#rules">押し方</a><a href="#idea">設計の考え</a><a href="#hard">キーボード</a><a href="#lineage">系譜</a><a href="#data">配列データ</a>
+<a href="#about">紹介</a><a href="#map">配列図</a><a href="#rules">押し方</a><a href="#idea">設計の考え</a><a href="#hard">キーボード</a><a href="#simple">簡易実装</a><a href="#lineage">系譜</a><a href="#data">配列データ</a>
 </nav>
 </header>
 
@@ -68,7 +69,7 @@ footer{padding:40px 0 64px;border-top:1px solid var(--line);color:var(--muted);f
 <p>字の置き場所は、日本語の「語の作り」から決めています。たとえば、漢語の二文字目によく来る「う・い・ん・く」は人差し指に、「は・に・て・が」のような助詞は右手に、「こ・そ・あ・ど」は左手にまとめています。その結果、母音の段や子音の種類も、手と指にきれいにそろうようになりました。</p>
 <p>仮名は、拗音（しょ・きゅ など）や濁音も含めて、どれも一回の動作で打てます。小さい「ゃ・ゅ・ょ」を後から足す必要はありません。</p>
 <p>変換・確定・訂正は拇指のキーに割り当てています。文字を打つ流れの中で、拇指を浮かせずに最後まで入力できます。</p>
-<p>この配列は、キーボード本体と一体として設計しています。分割34キー（拇指キーを含む）、キーウェル、垂直テンティング、カラムスタッガード、軽いスイッチのキーボードで使うことを前提にしています。そのため、一般的なキーボードでの利用は想定していません。</p>
+<p>この配列は、キーボード本体と一体として設計しています。分割34キー（拇指キーを含む）、キーウェル、垂直テンティング、カラムスタッガード、軽いスイッチのキーボードで使うことを前提にしています。そのため、一般的なキーボードでの利用は第一には想定していません。ふつうのキーボードで使うための最小の条件は、<a href="#simple">簡易実装</a>に定めています。</p>
 </section>
 
 <section id="map">
@@ -161,6 +162,43 @@ footer{padding:40px 0 64px;border-top:1px solid var(--line);color:var(--muted);f
 <p>実装は ZMK のファームウェアで行っています。押し方の決まり（順番を問わない同時押し、押した瞬間に決めない拇指）は、キーボードの側で判定します。</p>
 </section>
 
+<section id="simple">
+<h2>簡易実装（一般のキーボードで）</h2>
+<p>専用のキーボードがなくても、ふつうのJIS・ANSIキーボード（とくにノートPC）で、パソコン側のソフトを使えば等流果配列を打てます。ここに書くのは、そのために満たすべき最小の条件の「定義」です。ソフトそのものはまだありません。自分のパソコンで使う場合だけを考えています。</p>
+<h3>条件</h3>
+<ul>
+<li>文字キーは、ふつうの運指のとおり、左右5列×3段の計30キーを使います。ノートPCのように段がずれたキーボードでも、指の割り当ては同じです。</li>
+<li>拇指に使えるキーが、左右1本ずつ、合わせて2本あること。JISなら無変換と変換、ANSIなら左AltとSpaceが使えます。</li>
+<li>拇指2本と文字キーの3キー同時押しが通ること。</li>
+<li>拇指キーの動きは専用機と同じです。押した瞬間には役割を決めず、短く離せば単打、押さえるか文字キーと重ねれば面が変わります。順番を問わない同時押しも同じです。</li>
+</ul>
+<p>この条件で、四つの面すべて（仮名面の120枠）が出せます。面は、文字キーを押した時点で押さえている拇指で決まります（なし、右、左、両方）。</p>
+<h3>配列図（ふつうのキーボードの形）</h3>
+<svg class="stag" id="stag" viewBox="0 0 740 250" role="img" aria-label="ふつうのキーボードの段ずれに合わせた等流果配列の図"></svg>
+<p style="font-size:.85rem;color:var(--muted)">各キーの左上が単打、右上が右拇指、左下が左拇指、右下が両方の拇指を押したときの字です。</p>
+<h3>拇指2本のときの単打</h3>
+<table>
+<tr><th>操作</th><th>働き</th></tr>
+<tr><td>左拇指の単打</td><td>一字消す（BS）</td></tr>
+<tr><td>右拇指の単打</td><td>変換（日本語入力がオンのとき）／Space</td></tr>
+<tr><td>左右の拇指を一緒に押して、文字キーなしで離す</td><td>Enter（Shift＋Enter は、Shift を押しながら同じ操作）</td></tr>
+</table>
+<p>Esc は本物のEscキーを使います。</p>
+<h3>出力</h3>
+<ul>
+<li>専用機と同じ綴り（ローマ字と記号）を、日本語入力へ送ります。</li>
+<li>外来音・小さい仮名・ゐ・ゑなどは、日本語入力側にその綴りの表があることが前提です。</li>
+</ul>
+<h3>使えない場合</h3>
+<ul>
+<li>拇指に使えるキーを2本確保できない。</li>
+<li>キーの押し下げと離しを別々に横取りできない（ソフトを入れられない、ログオン画面、リモート接続など）。</li>
+<li>標準の運指で押せる文字キーが30に足りない（小型のキーボード）。</li>
+<li>3キー同時押しが通らない。</li>
+<li>日本語入力が追加の綴りを受け付けない。</li>
+</ul>
+</section>
+
 <section id="lineage">
 <h2>系譜</h2>
 <p>形としては、富士通の「親指シフト」の系統に属します。ただし、親指シフトに寄せようとしたのではなく、組み立てていった結果としてこの形になりました。</p>
@@ -240,6 +278,28 @@ F.forEach(f=>f.rows.forEach((r,ri)=>{const [l,rr]=r.split("|");
  rr.split(" ").forEach((c,i)=>{if(c!="-")txt+=`${f.name.replace("を押しながら","")}\t右\t${FR[i]}\t${RW[ri]}\t${c}\n`});}));
 document.getElementById("dat").textContent=txt;
 document.getElementById("copy").onclick=()=>navigator.clipboard.writeText(txt);
+
+(function(){
+ const NS="http://www.w3.org/2000/svg",svg=document.getElementById("stag");
+ const U=66,G=4,OFF=[0,.25*U,.75*U],X0=14,Y0=14;
+ const fix=t=>t=="全角空白"?"空白":t=="〱3"?"〱₃":t=="〲3"?"〲₃":t=="〱"?"〱₂":t=="〲"?"〲₂":t;
+ const el=(n,a,txt)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e};
+ const face=F.map(f=>f.rows.map(r=>r.replace("|"," ").split(" ")));
+ // F: 0=単打 1=右拇指 2=左拇指 3=両方
+ for(let r=0;r<3;r++)for(let c=0;c<10;c++){
+  const x=X0+c*U+OFF[r],y=Y0+r*U,w=U-G;
+  el("rect",{x,y,width:w,height:w,rx:5,fill:"#fff",stroke:"#D6D6D2"});
+  const t=(fi,dx,dy,sz,col,anc)=>el("text",{x:x+dx,y:y+dy,"font-size":sz,fill:col,"text-anchor":anc||"start","font-family":"Zen Kaku Gothic New,Hiragino Sans,Yu Gothic,sans-serif","font-weight":fi==0?700:500},fix(face[fi][r][c]));
+  t(0,6,24,22,"#222");t(1,w-5,16,11,"#b5582a","end");t(2,5,w-6,11,"#08706f");t(3,w-5,w-6,11,"#7a4fa0","end");
+ }
+ const ty=Y0+3*U+8,tw=2*U+30;
+ [[X0+OFF[2]+1.5*U,"左拇指","単打：BS","#08706f"],[X0+OFF[2]+6.5*U-30,"右拇指","単打：変換／Space","#b5582a"]].forEach(([x,a,b,col])=>{
+  el("rect",{x,y:ty,width:tw,height:48,rx:5,fill:"#fff",stroke:col,"stroke-width":1.6});
+  el("text",{x:x+tw/2,y:ty+20,"font-size":13,fill:col,"text-anchor":"middle","font-weight":700,"font-family":"Zen Kaku Gothic New,Hiragino Sans,Yu Gothic,sans-serif"},a);
+  el("text",{x:x+tw/2,y:ty+38,"font-size":11,fill:"#444","text-anchor":"middle","font-family":"Zen Kaku Gothic New,Hiragino Sans,Yu Gothic,sans-serif"},b);
+ });
+ el("text",{x:X0+OFF[2]+4.5*U+12,y:ty+30,"font-size":11,fill:"#7a4fa0","text-anchor":"middle","font-family":"Zen Kaku Gothic New,Hiragino Sans,Yu Gothic,sans-serif"},"");
+})();
 </script>
 </body>
 </html>
