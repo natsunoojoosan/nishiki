@@ -5,4 +5,4 @@
 - 紹介ページ: index.html（GitHub Pages で公開）
 - 感想・不具合: Issues へ
 
-第1版　2026年12月
+第2版　2026年12月
